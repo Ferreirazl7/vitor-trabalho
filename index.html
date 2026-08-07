@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferreiraz7 Store - Moda & Style</title>
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #1e3a8a;
+            --accent: #2563eb;
+            --light: #ffffff;
+            --gray-light: #f3f4f6;
+            --gray-medium: #e5e7eb;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Top Notification Bar */
+        .top-bar {
+            background-color: var(--secondary);
+            color: var(--light);
+            text-align: center;
+            padding: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            letter-spacing: 2px;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        /* Nav Tabs */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--light);
+            color: var(--light);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--secondary);
+            margin-top: auto;
+        }
+
+        /* Modal Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal-images img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-add {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+
+        .btn-buy {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        /* Store Info & Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Location & Contact Section */
+        .contact-container {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-medium);
+            padding-bottom: 8px;
+        }
+
+        .info-item {
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item strong {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .info-item span, .info-item a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .info-item a:hover {
+            color: var(--accent);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: var(--gray-medium);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 2px dashed #ccc;
+        }
+
+        /* Contact Form */
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .contact-form button {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin: 3rem 0;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--gray-medium);
+            padding-bottom: 1rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 3rem 1rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--light);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        ⚡ FRETE GRÁTIS PARA TODO O BRASIL EM COMPRAS ACIMA DE R$ 299,00 | PARCELE EM ATÉ 10X SEM JUROS
+    </div>
+
+    <header>
+        <h1>FERREIRAZ7 STORE</h1>
+        <nav>
+            <button class="tab-btn active" onclick="filterCategory('todos', event)">Todos</button>
+            <button class="tab-btn" onclick="filterCategory('bone', event)">Bonés</button>
+            <button class="tab-btn" onclick="filterCategory('blusa', event)">Blusas & Camisas</button>
+            <button class="tab-btn" onclick="filterCategory('calca', event)">Calças</button>
+            <button class="tab-btn" onclick="filterCategory('conjunto', event)">Conjuntos</button>
+            <button class="tab-btn" onclick="filterCategory('tenis', event)">Tênis</button>
+            <button class="tab-btn" onclick="filterCategory('acessorio', event)">Acessórios</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Envio Rápido</h3>
+                <p>Despachamos seu pedido em até 24 horas úteis.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Produtos Premium</h3>
+                <p>Qualidade selecionada e marcas exclusivas.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Troca Fácil</h3>
+                <p>Até 30 dias para realizar sua troca sem complicação.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Atendimento 100% Humano</h3>
+                <p>Suporte dedicado via WhatsApp e E-mail.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Nossos Produtos</h2>
+        <div class="products-grid" id="products-grid">
+            </div>
+
+        <section class="faq-section">
+            <h2 class="section-title">Dúvidas Frequentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Quais são os prazos de entrega?</div>
+                <div class="faq-answer">O prazo varia conforme a sua localização. Para a região sudeste, a entrega costuma ocorrer entre 2 a 5 dias úteis. Demais regiões de 5 a 10 dias úteis.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Como funciona a troca por tamanho?</div>
+                <div class="faq-answer">Caso o tamanho não sirva perfeitamente, entre em contato através do nosso WhatsApp dentro do prazo de 7 dias após o recebimento. A primeira troca é inteiramente gratuita!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Posso retirar o produto pessoalmente na loja física?</div>
+                <div class="faq-answer">Sim! Você pode fazer o pedido online e optar por retirar diretamente em nossa unidade na Rua Onze, nº 61.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Quais são as formas de pagamento aceitas?</div>
+                <div class="faq-answer">Aceitamos PIX (com 5% de desconto), Cartões de Crédito em até 10x sem juros e Boleto Bancário.</div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Atendimento & Localização</h2>
+        <div class="contact-container">
+            <div class="info-box">
+                <h3>Nossa Loja Física</h3>
+                
+                <div class="info-item">
+                    <strong>Endereço Principal:</strong>
+                    <span>Rua Onze, Número 61</span>
+                    <span>Bairro Central - CEP: 00000-000</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Horário de Funcionamento:</strong>
+                    <span>Segunda a Sexta: 09:00 às 19:00</span>
+                    <span>Sábados: 09:00 às 17:00</span>
+                    <span>Domingos e Feriados: Fechado</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Central de Atendimento:</strong>
+                    <span>WhatsApp: (11) 99999-8888</span>
+                    <span>Telefone Fixo: (11) 3333-4444</span>
+                    <span>E-mail: contato@ferreiraz7store.com.br</span>
+                </div>
+
+                <div class="map-placeholder">
+                    📍 Mapa de Localização: Rua Onze, nº 61
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Envie uma Mensagem</h3>
+                <form onsubmit="event.preventDefault(); alert('Obrigado! Sua mensagem foi enviada. Entraremos em contato em breve.'); this.reset();">
+                    <div>
+                        <label for="contact-name">Nome Completo</label>
+                        <input type="text" id="contact-name" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div>
+                        <label for="contact-email">E-mail</label>
+                        <input type="email" id="contact-email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+
+                    <div>
+                        <label for="contact-phone">Telefone / WhatsApp</label>
+                        <input type="tel" id="contact-phone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div>
+                        <label for="contact-subject">Assunto</label>
+                        <input type="text" id="contact-subject" placeholder="Ex: Dúvidas sobre pedido, trocas..." required>
+                    </div>
+
+                    <div>
+                        <label for="contact-message">Mensagem</label>
+                        <textarea id="contact-message" rows="4" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                    </div>
+
+                    <button type="submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-images">
+                    <img id="modal-img-main" src="" alt="Produto">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title" style="color: var(--primary);"></h2>
+                    <p id="modal-price" style="font-size: 1.4rem; font-weight: bold; color: var(--secondary); margin: 10px 0;"></p>
+                    
+                    <div class="form-group">
+                        <label for="modal-color">Selecione a Cor:</label>
+                        <select id="modal-color"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-size">Selecione o Tamanho:</label>
+                        <select id="modal-size"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-qty">Quantidade:</label>
+                        <input type="number" id="modal-qty" value="1" min="1" max="10">
+                    </div>
+
+                    <button class="btn-action btn-add" onclick="alert('Item adicionado ao seu carrinho com sucesso!')">Adicionar ao Carrinho</button>
+                    <button class="btn-action btn-buy" onclick="alert('Redirecionando para a finalização do pedido...')">Comprar Agora</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Ferreiraz7 Store</h4>
+                <p style="font-size: 0.9rem; color: #d1d5db; margin-top: 10px;">
+                    Sua loja de referência em streetwear, acessórios premium e moda urbana. Qualidade e estilo em um só lugar.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categorias</h4>
+                <ul>
+                    <li><a href="#" onclick="filterCategory('bone', event)">Bonés Exclusivos</a></li>
+                    <li><a href="#" onclick="filterCategory('blusa', event)">Blusas & Camisas</a></li>
+                    <li><a href="#" onclick="filterCategory('calca', event)">Calças Urbanas</a></li>
+                    <li><a href="#" onclick="filterCategory('conjunto', event)">Conjuntos Syna</a></li>
+                    <li><a href="#" onclick="filterCategory('tenis', event)">Tênis & Sneakers</a></li>
+                    <li><a href="#" onclick="filterCategory('acessorio', event)">Acessórios de Luxo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#">Sobre a Ferreiraz7</a></li>
+                    <li><a href="#">Políticas de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Política de Trocas e Devoluções</a></li>
+                    <li><a href="#">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <ul>
+                    <li><a href="#">Instagram @ferreiraz7store</a></li>
+                    <li><a href="#">Facebook /ferreiraz7store</a></li>
+                    <li><a href="#">TikTok @ferreiraz7store</a></li>
+                    <li><a href="#">YouTube /ferreiraz7channel</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ferreiraz7 Store. Todos os direitos reservados. Localizada na Rua Onze, nº 61.</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            // Blusas e Camisas (P, M, G, GG)
+            { id: 1, name: "Jaqueta Zara Preta", category: "blusa", price: "R$ 259,90", colors: ["Preta"], sizes: ["P", "M", "G", "GG"], img: "https://share.google/BWojYwlozQU821gf1" },
+            { id: 2, name: "Jaqueta Zara Branca", category: "blusa", price: "R$ 259,90", colors: ["Branca"], sizes: ["P", "M", "G", "GG"], img: "https://share.google/yORFk1xfxWoX7JhhI" },
+            { id: 3, name: "Camisa Canelada", category: "blusa", price: "R$ 129,90", colors: ["Branca", "Preta"], sizes: ["P", "M", "G", "GG"], img: "https://share.google/jV2KYYvlCIbqCwPkp" },
+            { id: 4, name: "Camisa Nike Oversized", category: "blusa", price: "R$ 199,90", colors: ["Preta", "Branca"], sizes: ["P", "M", "G", "GG"], img: "https://share.google/INZIJXmGRkPp5HKJx" },
+            { id: 5, name: "Moletom Nike Athletics", category: "blusa", price: "R$ 399,90", colors: ["Preto"], sizes: ["P", "M", "G", "GG"], img: "https://share.google/SGU7ByYzEMhSpMgmB" },
+            
+            // Calças (42, 46, 48)
+            { id: 6, name: "Calça Jogador", category: "calca", price: "R$ 219,90", colors: ["Cinza", "Preta"], sizes: ["42", "46", "48"], img: "https://share.google/2yvbJ0nhaUYL9LfpU" },
+            
+            // Tênis
+            { id: 7, name: "Tênis Nike Twist", category: "tenis", price: "R$ 499,90", colors: ["Padrão"], sizes: ["38", "39", "40", "41", "42"], img: "https://share.google/Pf3AGwhNeYnVzF3UI" },
+            { id: 8, name: "Nike Court Vision", category: "tenis", price: "R$ 449,90", colors: ["Branco"], sizes: ["38", "39", "40", "41", "42"], img: "https://share.google/rc7yIv5xaZKzW7U5D" },
+            
+            // Bonés (Tamanho Único)
+            { id: 9, name: "Boné Gucci", category: "bone", price: "R$ 299,90", colors: ["Branco", "Preto"], sizes: ["Único"], img: "https://share.google/z8S6zSRPQ5B41BCFv" },
+            { id: 10, name: "Boné LV", category: "bone", price: "R$ 329,90", colors: ["Preto", "Azul"], sizes: ["Único"], img: "https://share.google/zQFzdUHvQjGECnUB4" },
+            { id: 11, name: "Boné Sport Lacoste", category: "bone", price: "R$ 249,90", colors: ["Azul Marinho", "Branco"], sizes: ["Único"], img: "https://share.google/04v37Ddpmy3kteRlr" },
+            
+            // Conjuntos
+            { id: 12, name: "Conjunto Syna", category: "conjunto", price: "R$ 359,90", colors: ["Azul", "Preta", "Branco", "Vermelho"], sizes: ["P", "M", "G", "GG"], img: "https://images.unsplash.com/photo-1638302196634-12ebfa98b68b?w=500" },
+            
+            // Acessórios
+            { id: 13, name: "Pulseira Riviera", category: "acessorio", price: "R$ 189,90", colors: ["Prata"], sizes: ["Ajustável"], img: "https://share.google/ZIAfNpFWpihyMZgap" },
+            { id: 14, name: "Relógio Diamante", category: "acessorio", price: "R$ 899,90", colors: ["Prata"], sizes: ["Ajustável"], img: "https://share.google/qHwrQ3isuQ4XRvWpw" }
+        ];
+
+        function displayProducts(items) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Nenhum produto encontrado nesta categoria.</p>';
+                return;
+            }
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openModal(product);
+                
+                card.innerHTML = `
+                    <img src="${product.img}" alt="${product.name}">
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">${product.price}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category, evt) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (evt && evt.target && evt.target.classList.contains('tab-btn')) {
+                evt.target.classList.add('active');
+            }
+
+            if (category === 'todos') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        function openModal(product) {
+            document.getElementById('modal-img-main').src = product.img;
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-price').innerText = product.price;
+
+            // Opções de Cor
+            const colorSelect = document.getElementById('modal-color');
+            colorSelect.innerHTML = '';
+            product.colors.forEach(color => {
+                colorSelect.innerHTML += `<option value="${color}">${color}</option>`;
+            });
+
+            // Opções de Tamanho
+            const sizeSelect = document.getElementById('modal-size');
+            sizeSelect.innerHTML = '';
+            product.sizes.forEach(size => {
+                sizeSelect.innerHTML += `<option value="${size}">${size}</option>`;
+            });
+
+            document.getElementById('modal-qty').value = 1;
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('product-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Renderizar produtos ao carregar
+        displayProducts(products);
+    </script>
+</body>
+</html>
